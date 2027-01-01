@@ -1,0 +1,212 @@
+openapi: 3.0.3
+info:
+  title: ELK Security API
+  description: API de gestion, recherche et analyse des logs de sécurité.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:5000/api
+    description: Backend local
+
+tags:
+  - name: Health
+  - name: Upload
+  - name: Search
+  - name: Statistics
+  - name: Export
+  - name: Alerts
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Vérifier l'état du backend
+      responses:
+        '200':
+          description: Backend opérationnel
+
+  /upload:
+    post:
+      tags: [Upload]
+      summary: Envoyer un fichier de logs
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Fichier CSV, JSON, JSONL ou TXT
+      responses:
+        '200':
+          description: Fichier enregistré
+        '400':
+          description: Fichier absent ou invalide
+        '500':
+          description: Erreur serveur
+
+  /search:
+    get:
+      tags: [Search]
+      summary: Rechercher des logs
+      parameters:
+        - name: source_ip
+          in: query
+          schema:
+            type: string
+        - name: username
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: severity
+          in: query
+          schema:
+            type: string
+        - name: event_type
+          in: query
+          schema:
+            type: string
+        - name: date_from
+          in: query
+          description: Date minimale du timestamp
+          schema:
+            type: string
+        - name: date_to
+          in: query
+          description: Date maximale du timestamp
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+      responses:
+        '200':
+          description: Résultats de recherche
+        '400':
+          description: Paramètres invalides
+        '500':
+          description: Erreur de recherche
+
+  /stats:
+    get:
+      tags: [Statistics]
+      summary: Obtenir les statistiques des logs
+      responses:
+        '200':
+          description: Statistiques par sévérité, statut et type
+        '500':
+          description: Erreur de calcul
+
+  /export:
+    get:
+      tags: [Export]
+      summary: Exporter les logs au format CSV
+      parameters:
+        - name: source_ip
+          in: query
+          schema:
+            type: string
+        - name: username
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: severity
+          in: query
+          schema:
+            type: string
+        - name: event_type
+          in: query
+          schema:
+            type: string
+        - name: date_from
+          in: query
+          description: Date de début au format ISO 8601
+          schema:
+            type: string
+            format: date-time
+        - name: date_to
+          in: query
+          description: Date de fin au format ISO 8601
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Fichier CSV téléchargé
+          content:
+            text/csv:
+              schema:
+                type: string
+        '500':
+          description: Erreur d'export
+
+  /alerts/detect:
+    post:
+      tags: [Alerts]
+      summary: Détecter les tentatives de connexion échouées
+      description: Recherche les tentatives échouées selon la règle configurée dans le backend.
+      responses:
+        '200':
+          description: Détection terminée
+        '500':
+          description: Erreur de détection
+
+  /alerts:
+    get:
+      tags: [Alerts]
+      summary: Consulter les alertes
+      parameters:
+        - name: status
+          in: query
+          description: Filtrer les alertes par statut
+          schema:
+            type: string
+            enum: [open, closed]
+      responses:
+        '200':
+          description: Liste des alertes
+        '400':
+          description: Statut invalide
+        '500':
+          description: Erreur de consultation
+
+  /alerts/{alert_id}/close:
+    patch:
+      tags: [Alerts]
+      summary: Fermer une alerte
+      parameters:
+        - name: alert_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Identifiant MongoDB de l'alerte
+      responses:
+        '200':
+          description: Alerte fermée
+        '400':
+          description: Identifiant invalide
+        '404':
+          description: Alerte introuvable ou déjà fermée
+        '500':
+          description: Erreur MongoDB

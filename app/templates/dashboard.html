@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | ELK Security{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h2>Bienvenue sur ELK Security</h2>
+        <p>Surveillez votre infrastructure et détectez les activités suspectes.</p>
+    </div>
+    <span class="live-badge">
+        <span class="status-dot"></span>
+        Surveillance active
+    </span>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <span>Total des logs</span>
+            <span class="stat-icon blue">📋</span>
+        </div>
+        <h3 id="total-logs">--</h3>
+        <p>Événements enregistrés</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <span>Alertes ouvertes</span>
+            <span class="stat-icon red">🚨</span>
+        </div>
+        <h3 id="total-alerts">--</h3>
+        <p>Alertes de sécurité</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <span>Logs sévérité élevée</span>
+            <span class="stat-icon orange">⚠️</span>
+        </div>
+        <h3 id="critical-events">--</h3>
+        <p>Événements à risque élevé</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <span>Statut du système</span>
+            <span class="stat-icon green">🛡️</span>
+        </div>
+        <h3 class="system-status">En ligne</h3>
+        <p>Plateforme opérationnelle</p>
+    </div>
+
+</div>
+
+<div class="charts-grid">
+
+    <div class="dashboard-section">
+        <div class="section-heading">
+            <h3>Événements par statut</h3>
+            <span>Elasticsearch</span>
+        </div>
+        <div id="status-chart" class="chart-container">
+            Chargement des données...
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <div class="section-heading">
+            <h3>Événements par sévérité</h3>
+            <span>Elasticsearch</span>
+        </div>
+        <div id="severity-chart" class="chart-container">
+            Chargement des données...
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

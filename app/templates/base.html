@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ELK Security{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <span>ELK Security</span>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-label">MENU PRINCIPAL</p>
+
+                <a href="/" class="nav-link active">📊 Dashboard</a>
+                <a href="/logs" class="nav-link">📋 Logs</a>
+                <a href="/upload" class="nav-link">📤 Upload</a>
+                <a href="/alerts" class="nav-link">🚨 Alertes</a>
+                <a href="/elk-monitoring" class="nav-link">📈 ELK Monitoring</a>
+                <a href="/mongodb-monitoring" class="nav-link">🗄️ MongoDB Monitoring</a>
+
+                <p class="nav-label">SYSTÈME</p>
+                <a href="/swagger/" class="nav-link">📚 API Documentation</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Système de surveillance
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="topbar-subtitle">SECURITY MONITORING PLATFORM</p>
+                    <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+                </div>
+                <div class="topbar-actions">
+                    <div class="notification-wrapper">
+                        <button type="button" id="notification-bell"
+                                class="notification-bell"
+                                aria-label="Notifications">
+                            🔔
+                            <span id="notification-count" class="notification-count" hidden>0</span>
+                        </button>
+                        <div id="notification-dropdown" class="notification-dropdown" hidden>
+                            <div class="notification-header">
+                                <strong>Notifications</strong>
+                                <span id="notification-total">0 non lue(s)</span>
+                            </div>
+                            <div id="notification-list" class="notification-list">
+                                <p class="notification-empty">Chargement...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-avatar">A</span>
+                        <span>Administrateur</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content">
+                {% block content %}{% endblock %}
+            </section>
+        </main>
+
+    </div>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

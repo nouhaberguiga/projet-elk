@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Logs | ELK Security{% endblock %}
+{% block page_title %}Logs de sécurité{% endblock %}
+
+{% block content %}
+<div class="welcome-section">
+    <div>
+        <h2>Journal des événements</h2>
+        <p>Consultez et analysez les événements enregistrés dans Elasticsearch.</p>
+    </div>
+    <span class="live-badge">
+        <span class="status-dot"></span>
+        Données Elasticsearch
+    </span>
+</div>
+
+<div class="dashboard-section logs-section">
+    <div class="section-heading">
+        <h3>Filtres de recherche</h3>
+        <span id="logs-count">Chargement...</span>
+    </div>
+
+    <div class="filters-grid">
+        <input
+            type="text"
+            id="filter-global"
+            placeholder="Recherche globale : utilisateur, IP, message..."
+            class="filter-global"
+        >
+        <input type="text" id="filter-ip" placeholder="Adresse IP">
+        <input type="text" id="filter-username" placeholder="Nom d'utilisateur">
+
+        <select id="filter-status">
+            <option value="">Tous les statuts</option>
+            <option value="success">Succès</option>
+            <option value="failure">Échec</option>
+            <option value="denied">Refusé</option>
+        </select>
+
+        <select id="filter-severity">
+            <option value="">Toutes les sévérités</option>
+            <option value="high">Élevée</option>
+            <option value="medium">Moyenne</option>
+            <option value="low">Faible</option>
+        </select>
+
+        <select id="filter-event-type">
+            <option value="">Tous les types</option>
+            <option value="authentication">Authentification</option>
+        </select>
+
+        <input type="datetime-local" id="filter-date-from">
+        <input type="datetime-local" id="filter-date-to">
+
+        <div class="filter-actions">
+            <button type="button" id="search-logs-btn">Rechercher</button>
+            <button type="button" id="reset-logs-btn">Réinitialiser</button>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-section logs-section">
+    <div class="section-heading">
+        <h3>Liste des événements</h3>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span>Logs de sécurité</span>
+            <button type="button" id="export-logs-btn">
+                <i class="fas fa-download"></i>
+                Export CSV
+            </button>
+        </div>
+    </div>
+
+    <div id="logs-message" class="logs-message">
+        Chargement des événements...
+    </div>
+
+    <div class="table-wrapper">
+        <table class="logs-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Adresse IP</th>
+                    <th>Utilisateur</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                    <th>Statut</th>
+                    <th>Sévérité</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody id="logs-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="pagination">
+        <button type="button" id="previous-page">Précédent</button>
+        <span id="page-info">Page 1</span>
+        <button type="button" id="next-page">Suivant</button>
+    </div>
+</div>
+{% endblock %}

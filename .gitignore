@@ -1,0 +1,27 @@
+venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets et certificats
+.env.*
+certs/
+*.pem
+*.key
+
+# Données locales et uploads
+data/uploads/
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+
+# Fichiers temporaires
+*.log
+
+# Fichiers de test temporaires à la racine
+/test_alerts.csv
+/test_failed_logins.csv
+/PY
+/for

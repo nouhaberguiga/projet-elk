@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+
+{% block title %}Upload | ELK Security{% endblock %}
+{% block page_title %}Importation des logs{% endblock %}
+
+{% block content %}
+<div class="welcome-section">
+    <div>
+        <h2>Importer des fichiers de logs</h2>
+        <p>Ajoutez vos fichiers CSV, JSON, JSONL ou TXT pour analyser les événements de sécurité.</p>
+    </div>
+    <span class="live-badge">
+        <span class="status-dot"></span>
+        Import sécurisé
+    </span>
+</div>
+
+<div class="dashboard-section upload-section">
+    <div class="section-heading">
+        <h3>Importer un fichier de logs</h3>
+        <span>Formats acceptés : CSV, JSON, JSONL, TXT</span>
+    </div>
+
+    <form id="upload-form">
+        <div class="upload-dropzone" id="upload-dropzone">
+            <div class="upload-icon">📁</div>
+            <h3>Glissez votre fichier ici</h3>
+            <p>ou cliquez pour parcourir vos fichiers</p>
+
+            <input
+                type="file"
+                id="upload-file"
+                name="file"
+                accept=".csv,.json,.jsonl,.txt,text/csv,application/json,text/plain"
+                hidden
+            >
+
+            <button type="button" id="select-file-btn">
+                Choisir un fichier
+            </button>
+
+            <p class="upload-hint">Fichiers encodés en UTF-8 : CSV, JSON, JSONL ou TXT</p>
+        </div>
+
+        <div id="selected-file" class="selected-file" hidden>
+            <span>📄</span>
+            <div>
+                <strong id="file-name"></strong>
+                <p id="file-size"></p>
+            </div>
+            <button type="button" id="remove-file-btn">✕</button>
+        </div>
+
+        <button type="submit" id="upload-submit-btn" disabled>
+            Importer le fichier
+        </button>
+    </form>
+
+    <div id="upload-result" class="upload-result" hidden></div>
+</div>
+
+<div class="dashboard-section upload-section">
+    <div class="section-heading">
+        <h3>Aperçu du fichier importé</h3>
+        <span>Premières lignes</span>
+    </div>
+
+    <div id="upload-preview" class="upload-preview">
+        Aucun fichier importé pour le moment.
+    </div>
+</div>
+{% endblock %}

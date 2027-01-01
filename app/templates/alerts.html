@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Alertes - ELK Security{% endblock %}
+{% block page_title %}Gestion des alertes{% endblock %}
+
+{% block content %}
+<div class="alerts-section">
+
+    <div class="section-header">
+        <div>
+            <h2>Centre des alertes</h2>
+            <p>Surveillance des tentatives de connexion suspectes.</p>
+        </div>
+
+        <button id="detect-alerts-btn" class="primary-button">
+            🔍 Détecter les alertes
+        </button>
+    </div>
+
+    <div class="alerts-summary">
+        <div class="stat-card">
+            <span>Total des alertes</span>
+            <strong id="alerts-total">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Alertes ouvertes</span>
+            <strong id="alerts-open">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Alertes fermées</span>
+            <strong id="alerts-closed">0</strong>
+        </div>
+    </div>
+
+    <div class="alerts-toolbar">
+        <div>
+            <h3>Liste des alertes</h3>
+            <p id="alerts-count">Chargement...</p>
+        </div>
+
+        <select id="alerts-status-filter">
+            <option value="">Toutes les alertes</option>
+            <option value="open">Ouvertes</option>
+            <option value="closed">Fermées</option>
+        </select>
+    </div>
+
+    <div id="alerts-message"></div>
+
+    <div class="table-wrapper">
+        <table class="logs-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Adresse IP</th>
+                    <th>Type</th>
+                    <th>Tentatives</th>
+                    <th>Sévérité</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="alerts-table-body">
+                <tr>
+                    <td colspan="7">Chargement des alertes...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}
